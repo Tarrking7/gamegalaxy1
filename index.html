@@ -3,142 +3,253 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090914">
-<title>GAMEGALAXY 3.0 — Your Cloud Gaming Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEGALAXY 4.0</title>
 <style>
-:root{--bg:#090914;--panel:#151529;--line:#ffffff1c;--txt:#f7f5ff;--muted:#aaa8c3;--cyan:#58e8f5;--purple:#9062ff;--pink:#ed5ab8}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 78% 0%,#322052 0,transparent 35%),var(--bg);color:var(--txt);font-family:Inter,system-ui,Arial,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:0 22px}
-header{border-bottom:1px solid var(--line);background:#090914ef;position:sticky;top:0;z-index:4}
-nav{height:68px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:950;font-size:20px}
-.brand span{color:var(--cyan)}
-nav a{color:var(--muted);font-size:13px;text-decoration:none}
-.hero{padding:60px 0 35px}
-.kicker{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:900}
-h1{font-size:clamp(42px,7vw,70px);letter-spacing:-3px;line-height:1;margin:14px 0}
-h1 span{background:linear-gradient(90deg,var(--cyan),#a58aff,var(--pink));color:transparent;background-clip:text}
-.lead{max-width:700px;color:var(--muted);font-size:15px;line-height:1.7}
-.pill{display:inline-block;padding:7px 11px;border-radius:99px;background:#1a493f;color:#8df4d1;font-size:11px;font-weight:800;margin-top:9px}
-h2{font-size:23px;margin:0 0 7px}
-.sub{color:var(--muted);font-size:12px;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{border:1px solid var(--line);background:linear-gradient(145deg,#1b1b35,#121222);border-radius:18px;padding:20px}
-.card h3{margin:0 0 8px;font-size:17px}
-.card p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px}
-.icon{font-size:25px;margin-bottom:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(110deg,var(--purple),var(--pink));color:white;border:0;border-radius:11px;padding:11px 15px;font-weight:850;font-size:12px;cursor:pointer}
-.btn.secondary{background:#282844;border:1px solid #ffffff22}
-.section{padding:24px 0}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.step{padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
-.step b{display:block;margin:7px 0;font-size:13px}
-.step p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
-.notice{margin:20px 0;padding:17px 18px;border-radius:15px;background:#282039;border:1px solid #a78bfa55;color:#d9d1f3;font-size:12px;line-height:1.65}
-.notice strong{color:white}
-label{display:block;font-size:12px;font-weight:800;margin:0 0 7px}
-input{width:100%;background:#0c0c19;color:white;border:1px solid #ffffff25;border-radius:10px;padding:12px;font-size:14px}
-.formrow{display:flex;gap:9px}
-.formrow input{flex:1;min-width:0}
-.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:11px;text-align:center}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.wrap{padding:0 16px}.hero{padding:42px 0 25px}h1{letter-spacing:-2px}.formrow{flex-direction:column}.formrow .btn{width:100%}}
+body{margin:0;background:#090b19;color:white;font-family:Arial,sans-serif}
+header{padding:18px 6%;background:#11152b;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #30345a}
+.logo{font-size:23px;font-weight:900;color:#62eaff}
+nav a{color:white;text-decoration:none;margin:0 8px;font-size:14px}
+.hero{text-align:center;padding:65px 15px;background:radial-gradient(ellipse at top,#37317d,#11152b 65%,#090b19)}
+.hero h1{font-size:clamp(35px,7vw,65px);margin:10px}
+.hero span{color:#62eaff}
+.hero p{color:#c7c9e7}
+button,.play{border:0;border-radius:10px;padding:12px 18px;background:#6657ed;color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.play:hover{filter:brightness(1.2)}
+section{padding:30px 6%;scroll-margin-top:75px}
+h2{color:#70eaff}
+.search{width:100%;padding:15px;border-radius:12px;border:1px solid #41466d;background:#171c35;color:white;margin:12px 0 20px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:#171c35;border:1px solid #30365b;border-radius:17px;padding:19px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#62eaff}
+.emoji{font-size:42px}
+.card h3{margin:10px 0}
+.card p{color:#c0c5e0;min-height:38px;font-size:14px;line-height:1.5}
+.tag{font-size:11px;color:#69e8ff}
+.gamebox{background:#171c35;border:1px solid #41466d;border-radius:18px;padding:20px;text-align:center;min-height:230px}
+.gamebox button{margin:5px}
+#board{display:grid;grid-template-columns:repeat(3,75px);gap:6px;justify-content:center;margin:20px auto}
+.cell{height:75px;background:#292e53;border-radius:10px;font-size:30px}
+.memory{display:grid;grid-template-columns:repeat(4,58px);gap:7px;justify-content:center;margin:15px}
+.memory button{height:58px;padding:0;font-size:24px;background:#343963}
+footer{text-align:center;padding:30px;color:#aab0ce;border-top:1px solid #30365b}
+small{color:#aab0ce}
+@media(max-width:600px){header{flex-wrap:wrap;gap:12px}nav a{margin:0 4px}.hero{padding:45px 12px}}
 </style>
 </head>
 <body>
 <header>
-<div class="wrap">
+<div class="logo">🌌 GAMEGALAXY 4.0</div>
 <nav>
-<div class="brand">🎮 GAME<span>GALAXY</span> 3.0</div>
-<a href="#setup">Set up your server ↓</a>
+<a href="#games">Games</a>
+<a href="#arcade">Arcade</a>
+<a href="#cloud">Cloud</a>
 </nav>
-</div>
 </header>
 
-<main class="wrap">
-<section class="hero">
-<div class="kicker">YOUR GAMES · YOUR HARDWARE · YOUR STREAM</div>
-<h1>Welcome to<br><span>your cloud arcade.</span></h1>
-<p class="lead">GAMEGALAXY 3.0 is your launch hub for streaming games from a computer you control. Your host computer runs the original game; a streaming client receives the video and sends your controller or keyboard inputs back.</p>
-<div class="pill">● Self-hosted setup guide</div>
+<div class="hero">
+<p>YOUR WORLD. YOUR GAMES. YOUR GALAXY.</p>
+<h1>WELCOME TO <span>GAMEGALAXY</span></h1>
+<p>Discover games, play mini-games and explore your gaming universe.</p>
+<a class="play" href="#games">EXPLORE GAMES 🚀</a>
+</div>
+
+<section id="games">
+<h2>🎮 Popular Games</h2>
+<p>Find your favourite games and visit their official websites.</p>
+<input class="search" id="search" placeholder="🔎 Search games..." oninput="filterGames()">
+<div class="grid" id="gameGrid">
+<div class="card" data-name="roblox">
+<div class="emoji">🟥</div><span class="tag">POPULAR</span>
+<h3>Roblox</h3><p>Explore millions of experiences created by players.</p>
+<a class="play" target="_blank" rel="noopener" href="https://www.roblox.com/">Visit Roblox</a>
+</div>
+<div class="card" data-name="minecraft">
+<div class="emoji">⛏️</div><span class="tag">ADVENTURE</span>
+<h3>Minecraft</h3><p>Build, explore and create your own worlds.</p>
+<a class="play" target="_blank" rel="noopener" href="https://www.minecraft.net/">Visit Minecraft</a>
+</div>
+<div class="card" data-name="free fire">
+<div class="emoji">🔥</div><span class="tag">ACTION</span>
+<h3>Free Fire</h3><p>Explore the official Free Fire game website.</p>
+<a class="play" target="_blank" rel="noopener" href="https://ff.garena.com/">Visit Free Fire</a>
+</div>
+<div class="card" data-name="fortnite">
+<div class="emoji">🚌</div><span class="tag">POPULAR</span>
+<h3>Fortnite</h3><p>Discover Fortnite and its different experiences.</p>
+<a class="play" target="_blank" rel="noopener" href="https://www.fortnite.com/">Visit Fortnite</a>
+</div>
+<div class="card" data-name="among us">
+<div class="emoji">🚀</div><span class="tag">SOCIAL</span>
+<h3>Among Us</h3><p>Visit the official Among Us website.</p>
+<a class="play" target="_blank" rel="noopener" href="https://www.innersloth.com/games/among-us/">Visit website</a>
+</div>
+<div class="card" data-name="brawl stars">
+<div class="emoji">⭐</div><span class="tag">ACTION</span>
+<h3>Brawl Stars</h3><p>Discover the official Brawl Stars game.</p>
+<a class="play" target="_blank" rel="noopener" href="https://supercell.com/en/games/brawlstars/">Visit website</a>
+</div>
+<div class="card" data-name="subway surfers">
+<div class="emoji">🚆</div><span class="tag">ARCADE</span>
+<h3>Subway Surfers</h3><p>Discover the classic endless runner.</p>
+<a class="play" target="_blank" rel="noopener" href="https://sybogames.com/">Visit SYBO</a>
+</div>
+<div class="card" data-name="clash royale">
+<div class="emoji">👑</div><span class="tag">STRATEGY</span>
+<h3>Clash Royale</h3><p>Explore the official Clash Royale game.</p>
+<a class="play" target="_blank" rel="noopener" href="https://supercell.com/en/games/clashroyale/">Visit website</a>
+</div>
+</div>
 </section>
 
-<section class="section">
-<h2>🚀 Connect to your gaming host</h2>
-<p class="sub">Enter the local network address of your own Sunshine host. This saves the address only in this page while it is open; it does not connect or pair devices.</p>
+<section id="arcade">
+<h2>🕹️ GAMEGALAXY ARCADE</h2>
+<p>These mini-games are playable directly on this website!</p>
+<div class="grid">
+<div class="gamebox">
+<h3>⭕ Tic Tac Toe</h3>
+<div id="board"></div>
+<p id="ticStatus">Your turn: X</p>
+<button onclick="resetTic()">Restart</button>
+</div>
+<div class="gamebox">
+<h3>⚡ Reaction Test</h3>
+<p id="reactionText">Press start, then wait for green!</p>
+<button id="reactionBtn" onclick="reactionStart()">Start</button>
+<p id="reactionScore"></p>
+</div>
+<div class="gamebox">
+<h3>🧠 Memory Match</h3>
+<p>Find all matching pairs!</p>
+<div class="memory" id="memory"></div>
+<p id="memoryStatus">Find the matching symbols.</p>
+<button onclick="newMemory()">Restart</button>
+</div>
+</div>
+</section>
+
+<section id="cloud">
+<h2>☁️ Cloud Gaming</h2>
+<p>Explore services that stream supported games from remote computers.</p>
+<div class="grid">
 <div class="card">
-<label for="host">Gaming PC address (local IP or host name)</label>
-<div class="formrow">
-<input id="host" placeholder="Example: 192.168.1.25" autocomplete="off">
-<button class="btn" id="save">Use this host</button>
+<div class="emoji">🟢</div><h3>GeForce NOW</h3>
+<p>Stream supported games you own on supported devices and plans.</p>
+<a class="play" target="_blank" rel="noopener" href="https://www.nvidia.com/en-gb/geforce-now/">Explore</a>
 </div>
-<div class="status" id="status" aria-live="polite">No host entered.</div>
+<div class="card">
+<div class="emoji">🎮</div><h3>Xbox Cloud Gaming</h3>
+<p>Explore Microsoft's cloud gaming service. Availability and subscriptions vary.</p>
+<a class="play" target="_blank" rel="noopener" href="https://www.xbox.com/en-GB/play">Explore</a>
 </div>
-</section>
-
-<section class="section">
-<h2>🧰 Your streaming tools</h2>
-<p class="sub">These are the official project pages. Install the host on the gaming computer and a compatible client on the device you play from.</p>
-<div class="grid">
-<article class="card">
-<div class="icon">☀️</div>
-<h3>Sunshine — Gaming host</h3>
-<p>Runs on the computer that has the games. It captures the game and streams it over your network. Supports hardware encoding on compatible AMD, Intel and NVIDIA graphics.</p>
-<a class="btn" href="https://sunshine.lizardbyte.dev/" target="_blank" rel="noopener">Sunshine official site ↗</a>
-</article>
-<article class="card">
-<div class="icon">🌙</div>
-<h3>Moonlight — Streaming client</h3>
-<p>Runs on your playing device and connects to Sunshine. It streams the original game image and sends your controls back to the host.</p>
-<a class="btn" href="https://moonlight-stream.org/" target="_blank" rel="noopener">Moonlight official site ↗</a>
-</article>
 </div>
 </section>
-
-<section class="section" id="setup">
-<h2>🛠️ Set up your own game server</h2>
-<p class="sub">Start on a private home network before considering remote internet access.</p>
-<div class="steps">
-<div class="step"><div>1️⃣</div><b>Prepare a gaming PC</b><p>A Windows or Linux computer with a compatible GPU, games installed and a stable wired network connection.</p></div>
-<div class="step"><div>2️⃣</div><b>Install Sunshine</b><p>Install Sunshine on that gaming PC. Open its local setup page and create a strong, private admin password.</p></div>
-<div class="step"><div>3️⃣</div><b>Install Moonlight</b><p>Install a compatible Moonlight client on the device you will play from. A pure browser client is not currently available.</p></div>
-<div class="step"><div>4️⃣</div><b>Pair and stream</b><p>On the same home network, pair the client with the host using the PIN, then select a game added in Sunshine.</p></div>
-</div>
-<div class="notice"><strong>Safety and access:</strong> Keep the Sunshine admin page private. Do not publish its address, password or pairing PIN. Do not expose streaming ports to the public internet or enable automatic port forwarding without an adult helping you understand and secure the network. Use only games and accounts you are authorised to access.</div>
-</section>
-
-<section class="section">
-<h2>🎮 What GAMEGALAXY can and cannot do</h2>
-<div class="grid">
-<div class="card"><h3>What works</h3><p>Host your own compatible PC games, stream the original visuals and gameplay to a paired client, and use GAMEGALAXY as your branded guide and launcher dashboard.</p></div>
-<div class="card"><h3>What needs more development</h3><p>This website does not itself encode video, manage sessions, authenticate players, allocate GPUs or stream games. Those require a secure streaming backend and actual gaming hardware.</p></div>
-</div>
-</section>
-</main>
 
 <footer>
-<div class="wrap">GAMEGALAXY 3.0 · Independent self-hosted gaming dashboard · Not affiliated with Sunshine, Moonlight or game publishers.</div>
+<h3>🌌 GAMEGALAXY 4.0</h3>
+<p>Your gaming universe starts here.</p>
+<small>Independent gaming hub. Game names and trademarks belong to their respective owners.</small>
 </footer>
 
 <script>
-const host=document.getElementById('host');
-const status=document.getElementById('status');
+function filterGames(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll("#gameGrid .card").forEach(c=>{
+ c.style.display=c.dataset.name.includes(q)?"block":"none";
+ });
+}
 
-document.getElementById('save').addEventListener('click',()=>{
- const value=host.value.trim();
- if(!value){
-  status.textContent='Enter the address shown by your gaming computer first.';
-  return;
+// Tic Tac Toe
+let cells=Array(9).fill("");
+let turn="X",finished=false;
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function drawTic(){
+ const board=document.getElementById("board");
+ board.innerHTML="";
+ cells.forEach((v,i)=>{
+ const b=document.createElement("button");
+ b.className="cell";b.textContent=v;
+ b.onclick=()=>moveTic(i);
+ board.appendChild(b);
+ });
+}
+function moveTic(i){
+ if(cells[i]||finished)return;
+ cells[i]=turn;
+ const win=wins.some(w=>w.every(n=>cells[n]===turn));
+ if(win){document.getElementById("ticStatus").textContent=turn+" wins! 🎉";finished=true;}
+ else if(cells.every(Boolean)){document.getElementById("ticStatus").textContent="It's a draw!";finished=true;}
+ else {turn=turn==="X"?"O":"X";document.getElementById("ticStatus").textContent="Your turn: "+turn;}
+ drawTic();
+}
+function resetTic(){
+ cells=Array(9).fill("");turn="X";finished=false;
+ document.getElementById("ticStatus").textContent="Your turn: X";drawTic();
+}
+drawTic();
+
+// Reaction test
+let reactionTimer=null,started=false,startTime=0;
+function reactionStart(){
+ const b=document.getElementById("reactionBtn");
+ const t=document.getElementById("reactionText");
+ clearTimeout(reactionTimer);
+ started=false;
+ b.textContent="Wait...";
+ t.textContent="Wait for the green signal...";
+ b.style.background="#6657ed";
+ reactionTimer=setTimeout(()=>{
+ started=true;startTime=Date.now();
+ b.textContent="CLICK NOW!";
+ b.style.background="#16a34a";
+ t.textContent="GO GO GO!";
+ },1500+Math.random()*3500);
+ b.onclick=reactionClick;
+}
+function reactionClick(){
+ if(!started){
+ clearTimeout(reactionTimer);
+ document.getElementById("reactionText").textContent="Too early! Try again.";
+ document.getElementById("reactionBtn").textContent="Try again";
+ started=false;return;
  }
- if(/[\\s/?#]/.test(value)){
-  status.textContent='Enter only a local IP address or host name, without spaces or a URL path.';
-  return;
+ const ms=Date.now()-startTime;
+ document.getElementById("reactionScore").textContent="Your reaction: "+ms+" ms!";
+ document.getElementById("reactionText").textContent="Nice reaction! ⚡";
+ document.getElementById("reactionBtn").textContent="Play again";
+ started=false;
+}
+
+// Memory Match
+const symbols=["🐱","🐶","🐸","🦊","🐼","🐵","🐱","🐶","🐸","🦊","🐼","🐵"];
+let first=null,locked=false,matches=0;
+function newMemory(){
+ first=null;locked=false;matches=0;
+ const shuffled=[...symbols].sort(()=>Math.random()-.5);
+ const area=document.getElementById("memory");
+ area.innerHTML="";
+ shuffled.forEach((s,i)=>{
+ const b=document.createElement("button");
+ b.textContent="?";b.dataset.symbol=s;b.dataset.index=i;
+ b.onclick=()=>flipCard(b);
+ area.appendChild(b);
+ });
+ document.getElementById("memoryStatus").textContent="Find the matching symbols.";
+}
+function flipCard(b){
+ if(locked||b.textContent!=="?")return;
+ b.textContent=b.dataset.symbol;
+ if(!first){first=b;return;}
+ if(first.dataset.symbol===b.dataset.symbol){
+ matches++;first=null;
+ if(matches===6)document.getElementById("memoryStatus").textContent="You found every pair! 🎉";
+ }else{
+ locked=true;const previous=first;first=null;
+ setTimeout(()=>{b.textContent="?";previous.textContent="?";locked=false;},800);
  }
- status.textContent='Host address entered: '+value+'. Now add this host manually inside your Moonlight client. This page cannot pair or start the stream itself.';
-});
+}
+newMemory();
 </script>
 </body>
 </html>
