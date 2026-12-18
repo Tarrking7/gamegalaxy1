@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>GAMEGALAXY 3.0 — Your Cloud Gaming Hub</title>
+<style>
+:root{--bg:#090914;--panel:#151529;--line:#ffffff1c;--txt:#f7f5ff;--muted:#aaa8c3;--cyan:#58e8f5;--purple:#9062ff;--pink:#ed5ab8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 78% 0%,#322052 0,transparent 35%),var(--bg);color:var(--txt);font-family:Inter,system-ui,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);background:#090914ef;position:sticky;top:0;z-index:4}
+nav{height:68px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:950;font-size:20px}
+.brand span{color:var(--cyan)}
+nav a{color:var(--muted);font-size:13px;text-decoration:none}
+.hero{padding:60px 0 35px}
+.kicker{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:900}
+h1{font-size:clamp(42px,7vw,70px);letter-spacing:-3px;line-height:1;margin:14px 0}
+h1 span{background:linear-gradient(90deg,var(--cyan),#a58aff,var(--pink));color:transparent;background-clip:text}
+.lead{max-width:700px;color:var(--muted);font-size:15px;line-height:1.7}
+.pill{display:inline-block;padding:7px 11px;border-radius:99px;background:#1a493f;color:#8df4d1;font-size:11px;font-weight:800;margin-top:9px}
+h2{font-size:23px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border:1px solid var(--line);background:linear-gradient(145deg,#1b1b35,#121222);border-radius:18px;padding:20px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px}
+.icon{font-size:25px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(110deg,var(--purple),var(--pink));color:white;border:0;border-radius:11px;padding:11px 15px;font-weight:850;font-size:12px;cursor:pointer}
+.btn.secondary{background:#282844;border:1px solid #ffffff22}
+.section{padding:24px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.step b{display:block;margin:7px 0;font-size:13px}
+.step p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+.notice{margin:20px 0;padding:17px 18px;border-radius:15px;background:#282039;border:1px solid #a78bfa55;color:#d9d1f3;font-size:12px;line-height:1.65}
+.notice strong{color:white}
+label{display:block;font-size:12px;font-weight:800;margin:0 0 7px}
+input{width:100%;background:#0c0c19;color:white;border:1px solid #ffffff25;border-radius:10px;padding:12px;font-size:14px}
+.formrow{display:flex;gap:9px}
+.formrow input{flex:1;min-width:0}
+.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wrap{padding:0 16px}.hero{padding:42px 0 25px}h1{letter-spacing:-2px}.formrow{flex-direction:column}.formrow .btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav>
+<div class="brand">🎮 GAME<span>GALAXY</span> 3.0</div>
+<a href="#setup">Set up your server ↓</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+<section class="hero">
+<div class="kicker">YOUR GAMES · YOUR HARDWARE · YOUR STREAM</div>
+<h1>Welcome to<br><span>your cloud arcade.</span></h1>
+<p class="lead">GAMEGALAXY 3.0 is your launch hub for streaming games from a computer you control. Your host computer runs the original game; a streaming client receives the video and sends your controller or keyboard inputs back.</p>
+<div class="pill">● Self-hosted setup guide</div>
+</section>
+
+<section class="section">
+<h2>🚀 Connect to your gaming host</h2>
+<p class="sub">Enter the local network address of your own Sunshine host. This saves the address only in this page while it is open; it does not connect or pair devices.</p>
+<div class="card">
+<label for="host">Gaming PC address (local IP or host name)</label>
+<div class="formrow">
+<input id="host" placeholder="Example: 192.168.1.25" autocomplete="off">
+<button class="btn" id="save">Use this host</button>
+</div>
+<div class="status" id="status" aria-live="polite">No host entered.</div>
+</div>
+</section>
+
+<section class="section">
+<h2>🧰 Your streaming tools</h2>
+<p class="sub">These are the official project pages. Install the host on the gaming computer and a compatible client on the device you play from.</p>
+<div class="grid">
+<article class="card">
+<div class="icon">☀️</div>
+<h3>Sunshine — Gaming host</h3>
+<p>Runs on the computer that has the games. It captures the game and streams it over your network. Supports hardware encoding on compatible AMD, Intel and NVIDIA graphics.</p>
+<a class="btn" href="https://sunshine.lizardbyte.dev/" target="_blank" rel="noopener">Sunshine official site ↗</a>
+</article>
+<article class="card">
+<div class="icon">🌙</div>
+<h3>Moonlight — Streaming client</h3>
+<p>Runs on your playing device and connects to Sunshine. It streams the original game image and sends your controls back to the host.</p>
+<a class="btn" href="https://moonlight-stream.org/" target="_blank" rel="noopener">Moonlight official site ↗</a>
+</article>
+</div>
+</section>
+
+<section class="section" id="setup">
+<h2>🛠️ Set up your own game server</h2>
+<p class="sub">Start on a private home network before considering remote internet access.</p>
+<div class="steps">
+<div class="step"><div>1️⃣</div><b>Prepare a gaming PC</b><p>A Windows or Linux computer with a compatible GPU, games installed and a stable wired network connection.</p></div>
+<div class="step"><div>2️⃣</div><b>Install Sunshine</b><p>Install Sunshine on that gaming PC. Open its local setup page and create a strong, private admin password.</p></div>
+<div class="step"><div>3️⃣</div><b>Install Moonlight</b><p>Install a compatible Moonlight client on the device you will play from. A pure browser client is not currently available.</p></div>
+<div class="step"><div>4️⃣</div><b>Pair and stream</b><p>On the same home network, pair the client with the host using the PIN, then select a game added in Sunshine.</p></div>
+</div>
+<div class="notice"><strong>Safety and access:</strong> Keep the Sunshine admin page private. Do not publish its address, password or pairing PIN. Do not expose streaming ports to the public internet or enable automatic port forwarding without an adult helping you understand and secure the network. Use only games and accounts you are authorised to access.</div>
+</section>
+
+<section class="section">
+<h2>🎮 What GAMEGALAXY can and cannot do</h2>
+<div class="grid">
+<div class="card"><h3>What works</h3><p>Host your own compatible PC games, stream the original visuals and gameplay to a paired client, and use GAMEGALAXY as your branded guide and launcher dashboard.</p></div>
+<div class="card"><h3>What needs more development</h3><p>This website does not itself encode video, manage sessions, authenticate players, allocate GPUs or stream games. Those require a secure streaming backend and actual gaming hardware.</p></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">GAMEGALAXY 3.0 · Independent self-hosted gaming dashboard · Not affiliated with Sunshine, Moonlight or game publishers.</div>
+</footer>
+
+<script>
+const host=document.getElementById('host');
+const status=document.getElementById('status');
+
+document.getElementById('save').addEventListener('click',()=>{
+ const value=host.value.trim();
+ if(!value){
+  status.textContent='Enter the address shown by your gaming computer first.';
+  return;
+ }
+ if(/[\\s/?#]/.test(value)){
+  status.textContent='Enter only a local IP address or host name, without spaces or a URL path.';
+  return;
+ }
+ status.textContent='Host address entered: '+value+'. Now add this host manually inside your Moonlight client. This page cannot pair or start the stream itself.';
+});
+</script>
+</body>
+</html>
